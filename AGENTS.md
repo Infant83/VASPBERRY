@@ -5,6 +5,11 @@ For a request to install VASPBERRY for an agent, read
 standalone skill as appropriate for the user's agent. The maintained skill
 source is [plugins/vaspberry/skills/vaspberry/SKILL.md](plugins/vaspberry/skills/vaspberry/SKILL.md).
 
+For Codex, check `codex plugin list --json` before installing. Use the
+repository marketplace `vaspberry@vaspberry` for a new installation. If a
+copy is already active, follow the guide for that source and verify its
+installed version. Keep plugin updates separate from engine updates.
+
 For VASPBERRY calculations or scientific interpretation, read that skill and
 the references for the requested observable. Use the selected engine
 release's actual commands, input requirements and validation. Record the

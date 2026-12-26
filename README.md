@@ -23,6 +23,10 @@ band plots provide context for the calculated topology and response.
 [Hands-on commands](docs/HANDS_ON.md) · [Feature examples](examples/README.md) · [Build guide](docs/BUILD.md) ·
 [Postprocessing guide](docs/POSTPROCESSING.md) · [Output formats](docs/OUTPUT_FORMAT.md)
 
+**Codex plugin** · [Install from GitHub](docs/AGENT_USAGE.md#codex-plugin) ·
+[Marketplace catalog](.agents/plugins/marketplace.json) ·
+[Skill and examples](plugins/vaspberry/README.md)
+
 [![VASPBERRY feature poster: Berry curvature, Chern and spin topology, Z2 n-field, Hall response, circular dichroism, and wavefunctions](docs/VASPBERRY_FEATURE_POSTER.png)](docs/VASPBERRY_FEATURE_POSTER.pdf)
 
 Click the poster to open the full-resolution PDF and its linked references.
@@ -54,6 +58,19 @@ skill**. Ask an agent with local terminal and file access:
 
 > Install the VASPBERRY agent plugin from https://github.com/Infant83/VASPBERRY
 > and set it up for use in this project.
+
+> https://github.com/Infant83/VASPBERRY 에서 VASPBERRY 플러그인을 설치해 줘.
+
+To install from the GitHub marketplace with the Codex CLI, run:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 codex plugin marketplace add Infant83/VASPBERRY --ref master --sparse .agents/plugins --sparse plugins/vaspberry
+codex plugin add vaspberry@vaspberry
+codex plugin list --marketplace vaspberry --json
+```
+
+Start a new chat after installation. For an existing installation, follow
+the [update instructions](docs/AGENT_USAGE.md#updates-and-reproducibility).
 
 The agent can install directly from this GitHub repository, inspect your
 inputs, run supported calculations, check numerical diagnostics and

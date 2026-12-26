@@ -1,11 +1,13 @@
 ---
 name: vaspberry
-description: Use VASPBERRY to inspect VASP outputs and calculate Berry curvature, Chern numbers, supported two-dimensional Z2 invariants and intrinsic charge Hall response with numerical validation and citations. Also install or diagnose VASPBERRY and run its public analytic demonstration.
+description: Use VASPBERRY to inspect VASP outputs such as WAVECAR and WAVEDER, calculate Berry curvature, Chern numbers, two-dimensional Z2 invariants and intrinsic charge Hall conductivity, and report convergence checks and citations. Also use for VASPBERRY installation, updates, diagnostics and the analytic model demo.
 ---
 
 # VASPBERRY for Codex
 
-Use the released VASPBERRY code and its own validation for scientific results. This plugin provides a workflow and local helpers; the calculation engine is a separate checkout. Plugin 0.1.3 was checked with the 2026-10-09 help amendment of source v1.6.6, commit `2e7067b8b8b6d3ab444eef5bc025f4ce5720ca4d`; that is a validation baseline, not a requirement to install an old version. It neither runs VASP nor supplies licensed VASP inputs.
+Use the released VASPBERRY code and its own validation for scientific results. This skill supplies instructions and a local helper. The calculation engine is a separate checkout. The [setup guide](references/setup.md) records the tested engine commit and how to select a release. The plugin neither runs VASP nor supplies licensed VASP inputs.
+
+For a **plugin update**, identify the active installation source first. For `vaspberry@vaspberry`, run `codex plugin marketplace upgrade vaspberry`, then `codex plugin add vaspberry@vaspberry`. Verify the installed version with `codex plugin list --marketplace vaspberry --json` and start a new chat. For a personal marketplace or standalone skill, update the existing source and preserve local edits. Avoid enabling a second copy. For an **engine update**, follow the release procedure below.
 
 ## Find the engine and choose a calculation
 

@@ -2,7 +2,12 @@
 
 Codex skill plugin for VASPBERRY topology and response analysis. It guides engine installation, input selection, actual released commands, scientific validation and source/method credit. A standard-library Python helper diagnoses an engine checkout, generates exact-version credit, and runs a small released analytic model demonstration.
 
-The plugin version is **0.1.3**; its validated engine is the **2026-10-09 help amendment of VASPBERRY v1.6.6**, commit `2e7067b8b8b6d3ab444eef5bc025f4ce5720ca4d`. For a new installation the skill checks GitHub for the latest stable release, downloads that release separately, reads its own instructions and records the exact version/commit used. It preserves explicitly requested versions and existing user checkouts. No engine binaries, private research input, VASP source, credentials, MCP server or network service are bundled.
+**Plugin 0.1.4** was tested with the analytic model in **VASPBERRY v1.6.6**
+([source commit](https://github.com/Infant83/VASPBERRY/tree/2e7067b8b8b6d3ab444eef5bc025f4ce5720ca4d)).
+For a new engine installation the skill checks GitHub for the latest stable
+release, reads its instructions and records the version and commit used.
+It preserves requested versions and existing checkouts. The package contains
+the skill and a local helper. It requires no MCP server or credentials.
 
 Use a Python 3.10+ interpreter for the following commands. From this plugin directory, try the helper directly:
 
@@ -38,12 +43,17 @@ install the plugin:
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 codex plugin marketplace add Infant83/VASPBERRY --ref master --sparse .agents/plugins --sparse plugins/vaspberry
 codex plugin add vaspberry@vaspberry
+codex plugin list --marketplace vaspberry --json
 ```
 
 The sparse checkout fetches the catalog and plugin; the separately installed
 engine and large example inputs are not needed to install the plugin. The
 catalog name is `vaspberry`. This repository catalog is not an OpenAI public
-directory listing.
+directory listing. To refresh this GitHub installation, run
+`codex plugin marketplace upgrade vaspberry`, then
+`codex plugin add vaspberry@vaspberry` and check the installed version.
+If you installed from a different source, update that copy in place to avoid
+loading two copies of the skill.
 
 Without the Codex CLI, use the repository's
 [local skill installer](https://github.com/Infant83/VASPBERRY/blob/master/tools/install_agent_skill.py)

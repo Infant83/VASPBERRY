@@ -6,6 +6,9 @@ All notable changes to VASPBERRY are recorded here.
 
 ### Agent installation and use
 
+- Update the Codex plugin to 0.1.4. List it under Education & Research,
+  document how to refresh an installed copy, and build the checked submission
+  ZIP from the same files used by the GitHub marketplace.
 - Add the VASPBERRY Codex plugin 0.1.3 and GitHub marketplace catalog, with
   a standalone skill installer and a short natural-language installation
   request in the README.

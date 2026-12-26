@@ -22,13 +22,22 @@ dependencies described in [BUILD.md](BUILD.md).
 ## Codex plugin
 
 The repository provides the `vaspberry` marketplace and its `vaspberry`
-plugin. In a Codex environment with the `codex` CLI, the agent can run:
+plugin. Check `codex plugin list --json` for an existing copy before a new
+installation. If one is present, use the [update instructions](#updates-and-reproducibility).
+Otherwise, run these commands with the Codex CLI:
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 codex plugin marketplace add Infant83/VASPBERRY --ref master --sparse .agents/plugins --sparse plugins/vaspberry --json
+codex plugin list --marketplace vaspberry --available --json
 codex plugin add vaspberry@vaspberry --json
 codex plugin list --marketplace vaspberry --json
 ```
+
+The first command adds the GitHub repository as a marketplace. The second
+shows available plugins. The final listing should show `vaspberry@vaspberry`
+as installed and enabled. You can also select **VASPBERRY** in the plugin
+directory's marketplace picker on supported clients. In a fresh chat, try
+“Use VASPBERRY to run the analytic Chern number demo and cite the methods.”
 
 This uses the repository's default branch, `master`, for the plugin
 workflow. The calculation engine is selected separately from stable releases.
@@ -124,12 +133,22 @@ The skill looks up the current engine release when requested and records
 the exact version and commit. Earlier results keep their recorded source.
 There is no background updater or automatic replacement of an engine in use.
 
-Refresh the GitHub plugin marketplace, then check the installed plugin with:
+For the **plugin** installed as `vaspberry@vaspberry`, refresh the repository
+marketplace and install the selected version into the local cache:
 
 ```bash
 codex plugin marketplace upgrade vaspberry --json
+codex plugin add vaspberry@vaspberry --json
 codex plugin list --marketplace vaspberry --json
 ```
+
+Check the reported version against the GitHub
+[plugin manifest](../plugins/vaspberry/.codex-plugin/plugin.json).
+For `vaspberry@personal`, use the path in the personal marketplace catalog.
+Back up local changes, refresh that plugin directory from
+`plugins/vaspberry/`, then run `codex plugin add vaspberry@personal --json`
+and check `codex plugin list --marketplace personal --json`.
+Keep only one active installation.
 
 Start a new conversation after an update. The engine and plugin have separate
 version numbers. A new engine release alone does not require copying the
@@ -137,6 +156,27 @@ engine into the plugin; update the workflow when commands, input requirements
 or guidance change. For a standalone skill, preserve the existing copy and
 install the updated skill to a new destination before replacing the active
 copy through your agent's usual installation workflow.
+
+## Build the submission ZIP
+
+The GitHub marketplace and the upload package share one source directory.
+From the repository root, use Python 3.10 or newer:
+
+```bash
+python3 tools/package_codex_plugin.py --output-dir dist
+```
+
+The command validates the catalog and package, prints its SHA-256 and writes
+`dist/vaspberry-codex-<plugin-version>-submission.zip`. Its root contains
+`.codex-plugin/plugin.json`, the skill, its references, the helper, the logo
+and the license files. The marketplace catalog stays in the repository.
+When adding a required file, update the packager's file list as well.
+
+The [Codex plugin workflow](https://github.com/Infant83/VASPBERRY/actions/workflows/codex-plugin.yml)
+checks plugin changes and publishes the ZIP as a workflow artifact.
+For public directory review, use **Skills only** in the
+[submission portal](https://platform.openai.com/plugins). Upload the
+versioned ZIP directly. GitHub installation works independently of that review.
 
 ## Credit
 
